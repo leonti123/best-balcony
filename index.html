@@ -17,8 +17,28 @@
 <link rel="preload" href="fonts/ss-400-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/faces.css">
 <link rel="stylesheet" href="style.css?v=3">
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114912056', 'ym');
+
+    ym(114912056, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    // Goals: lead = form sent, contact = click on a phone or messenger link
+    window.goal = function(n, p){ try { ym(114912056, 'reachGoal', n, p); } catch (e) {} };
+    document.addEventListener("click", function(e){
+        var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+        var h = a.getAttribute('href'), via =
+            /^tel:/.test(h) ? 'phone' : /wa\.me|whatsapp/.test(h) ? 'whatsapp' : /max\.ru/.test(h) ? 'max' :
+            /t\.me/.test(h) ? 'telegram' : /vk\.me|vk\.(ru|com)\/im/.test(h) ? 'vk-msg' : '';
+        if (via) goal("contact", {via: via});
+    });
+</script>
 </head>
 <body>
+<noscript><img src="https://mc.yandex.ru/watch/114912056" style="position:absolute;left:-9999px" alt=""></noscript>
 <header class="top">
   <a class="logo" href="#hero"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="lf" d="M3 3h26v26H3z"/><path class="lg" d="M6 6h9v11H6zM17 6h9v11h-9z"/><path class="lh" d="M6 19h9v7H6zM17 19h9v7h-9z"/></svg><span>Балкон мечты<small>Санкт-Петербург, 12 лет</small></span></a>
   <nav aria-label="Разделы"><a href="#thermo">Тепловизор</a><a href="#services">Услуги</a><a href="#objects">Цены и объекты</a><a href="#steps">Как работаем</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a></nav>
@@ -177,6 +197,6 @@
 <footer><div class="w"><p><b>Балкон мечты</b>Тёплое остекление и отделка балконов в Санкт-Петербурге и области</p><p>ИП Юрченко Дмитрий Сергеевич<br>Цены на сайте не являются публичной офертой<br><a href="privacy.html">Политика обработки персональных данных</a></p><p><a href="https://vk.ru/best_balcony_spb" target="_blank" rel="noopener">Группа во ВКонтакте</a><br><a href="https://www.avito.ru/sankt-peterburg/predlozheniya_uslug/zamena_holodnogo_ostekleniya._otdelka_balkona_1037329376" target="_blank" rel="noopener">Мы на Авито</a><br><a href="tel:+79602637108">8 960 263-71-08</a></p></div></footer>
 <div class="mbar"><a href="tel:+79602637108">Позвонить</a><a href="#lead" data-ask="Расчёт балкона">Рассчитать</a></div>
 <dialog id="dlg" aria-labelledby="dn"><button class="x" type="button" aria-label="Закрыть">×</button><div class="dw"><div class="dph"><img id="dimg" alt=""><div id="dth"></div></div><div class="dtx"><h3 id="dn"></h3><p class="dloc" id="dloc"></p><div id="dest"></div><div id="dd"></div><button class="b hot" id="dask" type="button">Хочу похожий балкон</button></div></div></dialog>
-<script src="app.js?v=leads-1"></script>
+<script src="app.js?v=leads-2"></script>
 </body>
 </html>

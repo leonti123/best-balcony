@@ -195,7 +195,7 @@ form.addEventListener("submit", async e => {
   try {
     const r = await fetch(LEAD_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)});
     if (!r.ok || (await r.json()).ok !== true) throw new Error("lead");
-    form.reset(); sent.hidden = false;
+    form.reset(); sent.hidden = false; if (window.goal) goal("lead");
   } catch { failed.hidden = false; }
   finally { sendBtn.textContent = "Отправить заявку"; sendBtn.disabled = false; }
 });

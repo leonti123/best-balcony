@@ -1,5 +1,5 @@
 const url = window.MASTER_URL;
-const sections = {obj:'Сметы объектов',sv:'Услуги и цены',ba:'Было / стало',glass:'Виды стекла',mats:'Отделка: варианты',reviews:'Отзывы',faq:'Вопросы',texts:'Тексты страницы',photos:'Фотографии страницы',links:'Телефоны и ссылки'};
+const sections = {calc:'Цена остекления за м²',obj:'Сметы объектов',sv:'Услуги и цены',ba:'Было / стало',glass:'Виды стекла',mats:'Отделка: варианты',reviews:'Отзывы',faq:'Вопросы',texts:'Тексты страницы',photos:'Фотографии страницы',links:'Телефоны и ссылки'};
 const fields = {
   obj:[['n','Адрес или название'],['t','Вид работ',{k:'Под ключ',o:'Остекление',f:'Отделка',p:'Пол и потолок'}],['m','Когда сделали, например «ноябрь 2026»'],['e','Смета: по строке на позицию, например «Тёплое остекление — 140000». Итого посчитается само','long'],['d','Описание','long'],['img','Фото (первое на обложке)','images']],
   sv:[['t','Название'],['s','Описание','long'],['p','Цена, например «от 70 000 ₽»'],['img','Фото','image']],
@@ -7,9 +7,11 @@ const fields = {
   glass:[['n','Название стекла'],['loc','Адрес объекта'],['d','Описание','long'],['img','Фото','image']],
   mats:[['g','Раздел',{'Стены':'Стены','Пол':'Пол','Потолок и свет':'Потолок и свет','Мелочи для жизни':'Мелочи для жизни'}],['n','Подпись'],['img','Фото','image']],
   reviews:[['n','Имя'],['date','Дата'],['q','Отзыв','long'],['big',"Размер карточки",{no:'Обычная',yes:'Широкая'}]],
-  faq:[['q','Вопрос'],['a','Ответ','long']]
+  faq:[['q','Вопрос'],['a','Ответ','long']],
+  calc:[['rate','Цена тёплого остекления за 1 м², ₽ (только цифры). Калькулятор на сайте считает по ней']]
 };
-const titleOf = (key,row) => key==='faq'?row.q:key==='obj'?row.n+(row.m?' · '+row.m:''):key==='mats'?row.g+' · '+row.n:(row.n||row.t||'Запись');
+const single = ['calc'];
+const titleOf = (key,row) => key==='calc'?'Остекление: '+row.rate+' ₽ за м²':key==='faq'?row.q:key==='obj'?row.n+(row.m?' · '+row.m:''):key==='mats'?row.g+' · '+row.n:(row.n||row.t||'Запись');
 const thumbOf = row => [].concat(row.img||row.b||[])[0];
 const addFirst = ['obj','reviews','ba'], keepOne = ['obj','sv','ba','glass','mats'];
 const dialog = document.createElement('dialog');
@@ -113,8 +115,9 @@ function list(key, filter='') {
   const body=page(sections[key],()=>menu());
   const input=el('input',undefined,{type:'search',placeholder:'Поиск', 'aria-label':'Поиск'});
   input.value=filter;body.append(input);
+  if(fields[key] && !state[key]) state[key]=key==='calc'?[{rate:'20000'}]:[];
   const rows=fields[key]?state[key]:staticFields[key];
-  if(fields[key]) body.append(button('Добавить',()=>edit(key,-1,filter),true));
+  if(fields[key] && !single.includes(key)) body.append(button('Добавить',()=>edit(key,-1,filter),true));
   const result=el('div',undefined,{class:'master-body'});body.append(result);
   function draw(){
     result.replaceChildren();
@@ -202,6 +205,8 @@ function edit(key,index,filter){
   form.onsubmit=async e=>{
     e.preventDefault();
     if(schema.some(([k,,type])=>(type==='images'&&!row[k]?.length)||(type==='image'&&!row[k]))){msg.textContent='Добавьте фото.';return}
+    if(key==='calc'&&!/^\d{3,7}$/.test(String(row.rate).replace(/\s/g,''))){msg.textContent='Укажите цену цифрами, например 20000.';return}
+    if(key==='calc')row.rate=String(row.rate).replace(/\s/g,'');
     if(key==='links'&&!/^(https?:\/\/|tel:|mailto:)/i.test(row.value)){msg.textContent='Укажите ссылку https://, tel: или mailto:.';return}
     const next=structuredClone(state);
     if(fixed) next[key][original.key]=row.value;
@@ -210,6 +215,7 @@ function edit(key,index,filter){
     else next[key][index]=row;
     try{await record(next)}catch{msg.textContent='Не удалось сохранить черновик на устройстве.'}
   };
+  if(single.includes(key))return;
   if(!fixed && index>0)form.append(button('Поднять выше',async()=>{
     const next=structuredClone(state);next[key].splice(index-1,0,next[key].splice(index,1)[0]);await record(next);
   }));

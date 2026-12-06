@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/se-600-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ss-400-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/faces.css">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <link rel="stylesheet" href="master.css?v=1">
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -117,6 +117,16 @@
 <section class="serv" id="services"><div class="w">
   <div class="hd2"><h2>Что мы делаем с балконами</h2><p>Одна бригада проходит весь путь: от замера до розетки у кресла. Цены под фото взяты с наших объектов 2026 года.</p></div>
   <div class="sgrid" id="sgrid"></div>
+  <div class="calc" id="calc">
+    <div class="ctx"><h3>Сколько стоит тёплое остекление</h3><p><b class="rate"></b> за квадратный метр под ключ: демонтаж старого остекления, изготовление, доставка, монтаж и утепление фасадной части по периметру.</p><p class="cnote">Отделку считаем индивидуально на замере: она зависит от материалов, электрики и состояния балкона.</p></div>
+    <form class="cfm" id="cfm" novalidate>
+      <div class="fl two"><label>Длина остекления, м<input name="w" inputmode="decimal" placeholder="3,2" autocomplete="off"></label><label>Высота рам, м<input name="h" inputmode="decimal" placeholder="1,6" autocomplete="off"></label></div>
+      <small>Если остекление с боковинами, сложите длины всех сторон.</small>
+      <label class="chk"><input type="checkbox" name="fin"> Нужна ещё отделка</label>
+      <div class="cres" id="cres" aria-live="polite"></div>
+      <button class="b hot" type="submit">Записаться на замер</button>
+    </form>
+  </div>
   <div class="also"><b>Ещё беремся за</b><ul><li>протекание балкона</li><li>разгерметизацию стеклопакета</li><li>тёплые витражи для домов и торговых центров</li><li>балконные двери без порога</li><li>натяжной потолок и стены под покраску</li><li>москитные сетки</li></ul></div>
 </div></section>
 
@@ -150,7 +160,7 @@
     <li><b>Отделка</b><p>Утепляем по периметру, выводим свет, розетки и тёплый пол, собираем пол, стены и потолок.</p><span>остекление с отделкой 5 дней</span></li>
   </ol>
   <div class="inc">
-    <div class="incl"><h3>Что входит в цену остекления</h3><ul><li>стеклопакеты и окна</li><li>декоративный алюминий и прижим</li><li>доставка</li><li>пена, силикон, крепёж</li><li>монтаж</li></ul></div>
+    <div class="incl"><h3>Что входит в <span class="rate"></span> за м² остекления</h3><ul><li>стеклопакеты и окна</li><li>декоративный алюминий и прижим</li><li>доставка</li><li>пена, силикон, крепёж</li><li>демонтаж старого остекления и монтаж</li><li>утепление фасадной части по периметру</li></ul></div>
     <div class="gift"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8h48v48H8z"/><path class="n" d="M14 14h36v36H14zM14 20h36M14 26h36M14 32h36M14 38h36M14 44h36M20 14v36M26 14v36M32 14v36M38 14v36M44 14v36"/></svg><div><h3>Москитные сетки бесплатно</h3><p>Закажите балкон под ключ, то есть тёплое остекление и отделку. Сетки поставим в подарок на окна всей квартиры.</p><a class="b dark" href="#lead" data-ask="Балкон под ключ, сетки в подарок">Хочу под ключ</a></div></div>
   </div>
 </div></section>
@@ -198,10 +208,10 @@
 <footer><div class="w"><p><b>Балкон мечты</b>Тёплое остекление и отделка балконов в Санкт-Петербурге и области</p><p>ИП Юрченко Дмитрий Сергеевич<br>Цены на сайте не являются публичной офертой<br><a href="privacy.html">Политика обработки персональных данных</a><br><button type="button" class="master-open" id="master-open">Вход для мастера</button></p><p><a href="https://vk.ru/best_balcony_spb" target="_blank" rel="noopener">Группа во ВКонтакте</a><br><a href="https://www.avito.ru/sankt-peterburg/predlozheniya_uslug/zamena_holodnogo_ostekleniya._otdelka_balkona_1037329376" target="_blank" rel="noopener">Мы на Авито</a><br><a href="tel:+79602637108">8 960 263-71-08</a></p></div></footer>
 <div class="mbar"><a href="tel:+79602637108">Позвонить</a><a href="#lead" data-ask="Расчёт балкона">Рассчитать</a></div>
 <dialog id="dlg" aria-labelledby="dn"><button class="x" type="button" aria-label="Закрыть">×</button><div class="dw"><div class="dph"><img id="dimg" alt=""><div id="dth"></div></div><div class="dtx"><h3 id="dn"></h3><p class="dloc" id="dloc"></p><div id="dest"></div><div id="dd"></div><button class="b hot" id="dask" type="button">Хочу похожий балкон</button></div></div></dialog>
-<script src="data.js?v=1"></script>
-<script src="content.js?v=1"></script>
-<script src="app.js?v=master-1"></script>
+<script src="data.js?v=2"></script>
+<script src="content.js?v=2"></script>
+<script src="app.js?v=calc-1"></script>
 <script>window.MASTER_URL = "https://script.google.com/macros/s/AKfycbzOpwpyijWhnSeL6P-fxFla7dnghg2a3qbPDijN6FdEZuDLmi7ibI37fhc-kaBL2IEa2Q/exec";</script>
-<script src="master.js?v=2"></script>
+<script src="master.js?v=3"></script>
 </body>
 </html>

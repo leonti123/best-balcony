@@ -129,3 +129,21 @@ form.addEventListener("submit", async e => {
   finally { sendBtn.textContent = "Отправить заявку"; sendBtn.disabled = false; }
 });
 
+
+/* ---------- калькулятор остекления ---------- */
+{
+  const rate = +String(D.calc?.[0]?.rate || "20000").replace(/\D/g, "") || 20000, cf = $("#cfm"), cres = $("#cres");
+  $$(".rate").forEach(x => x.textContent = rub(rate));
+  const num = v => parseFloat(String(v).replace(",", ".").replace(/[^\d.]/g, "")) || 0;
+  const m2 = n => n.toLocaleString("ru-RU", {maximumFractionDigits: 2});
+  const calc = () => {
+    const w = num(cf.elements.w.value), h = num(cf.elements.h.value), a = Math.round(w * h * 100) / 100;
+    cres.innerHTML = a > 0 && a < 200 ? `<span>${m2(w)} × ${m2(h)} м = ${m2(a)} м²</span><b>${rub(Math.round(a * rate / 100) * 100)}</b><small>остекление под ключ${cf.elements.fin.checked ? ", отделку посчитаем на замере" : ""}</small>` : `<span>Введите длину и высоту остекления</span>`;
+    return a > 0 && a < 200 ? {w, h, a} : null;
+  };
+  cf.oninput = calc; calc();
+  cf.onsubmit = e => {
+    e.preventDefault(); const r = calc();
+    ask([r ? `Тёплое остекление ${m2(r.w)} × ${m2(r.h)} м (${m2(r.a)} м², около ${rub(Math.round(r.a * rate / 100) * 100)})` : "Тёплое остекление, нужен замер", cf.elements.fin.checked ? "и отделка" : ""].filter(Boolean).join(" "));
+  };
+}

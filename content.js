@@ -1,7 +1,7 @@
 /* Тексты, фото и ссылки страницы из режима мастера. Запускается до app.js, пока динамические блоки пусты. */
 const staticFields = {texts: [], photos: [], links: []};
 (() => {
-  const data = window.SITE_DATA, skip = 'svg,script,option,select,textarea,.burger,#master-open,#bacap,#bath,#verd,#sgrid,#flt,#ogrid,#gtabs,#gdesc,#gcap,#mtabs,#mgrid,#rgrid,#fl,#form [type="submit"]';
+  const data = window.SITE_DATA, skip = 'svg,script,option,select,textarea,.burger,#master-open,#bacap,#bath,#verd,#sgrid,#flt,#ogrid,#gtabs,#gdesc,#gcap,#mtabs,#mgrid,#rgrid,#fl,.rate,#cres,#form [type="submit"]';
   const regions = document.querySelectorAll('header.top,main > section,footer');
   for (const [index, region] of [...regions].entries()) {
     const title = region.querySelector('h1,h2')?.textContent.trim() || (region.matches('header') ? 'Шапка' : 'Подвал');

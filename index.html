@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/se-600-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ss-400-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/faces.css">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="stylesheet" href="master.css?v=1">
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -178,6 +178,7 @@
 <section class="rev" id="reviews"><div class="w">
   <div class="rtop"><h2>Что говорят заказчики</h2><p class="rate"><b>5,0</b><span>Все 9 отзывов во ВКонтакте на пять баллов<a href="https://vk.ru/reviews-231123810" target="_blank" rel="noopener">Читать в группе</a><a href="https://www.avito.ru/sankt-peterburg/predlozheniya_uslug/zamena_holodnogo_ostekleniya._otdelka_balkona_1037329376" target="_blank" rel="noopener">Ещё больше отзывов на Авито</a></span></p></div>
   <div class="rgrid" id="rgrid"></div>
+  <div class="rnew"><p>Мы делали ваш балкон? Расскажите, как он вам сейчас.</p><button class="b dark" type="button" id="rvopen">Оставить отзыв</button></div>
 </div></section>
 
 <section class="faq" id="faq"><div class="w fq"><div><h2>Частые вопросы</h2><p>Не нашли свой вопрос? Позвоните, консультация бесплатная.</p><a class="b dark" href="tel:+79602637108">8 960 263-71-08</a></div><div id="fl"></div></div></section>
@@ -210,7 +211,20 @@
 <dialog id="dlg" aria-labelledby="dn"><button class="x" type="button" aria-label="Закрыть">×</button><div class="dw"><div class="dph"><img id="dimg" alt=""><div id="dth"></div></div><div class="dtx"><h3 id="dn"></h3><p class="dloc" id="dloc"></p><div id="dest"></div><div id="dd"></div><button class="b hot" id="dask" type="button">Хочу похожий балкон</button></div></div></dialog>
 <script src="data.js?v=3"></script>
 <script src="content.js?v=2"></script>
-<script src="app.js?v=calc-1"></script>
+<dialog id="rvd" aria-labelledby="rvh"><button class="x" type="button" aria-label="Закрыть">×</button>
+<form id="rvf" novalidate>
+  <h3 id="rvh">Ваш отзыв</h3><p>Отзыв придёт Дмитрию. Он прочитает его и добавит на сайт. Телефон на сайте не публикуем, он нужен, чтобы уточнить детали.</p>
+  <div class="fl two"><label>Как вас зовут<input name="name" autocomplete="name" placeholder="Имя и фамилия" required></label><label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></label></div>
+  <fieldset class="stars"><legend>Оценка</legend><label><input type="radio" name="rate" value="5" checked><span>5</span></label><label><input type="radio" name="rate" value="4"><span>4</span></label><label><input type="radio" name="rate" value="3"><span>3</span></label><label><input type="radio" name="rate" value="2"><span>2</span></label><label><input type="radio" name="rate" value="1"><span>1</span></label></fieldset>
+  <div class="fl two"><label>Что делали<input name="what" placeholder="Например, остекление и отделка"></label><label>Адрес или ЖК<input name="addr" placeholder="Можно без номера квартиры"></label></div>
+  <div class="fl"><label>Отзыв<textarea name="text" rows="5" maxlength="900" required placeholder="Как прошли замер и монтаж, что получилось"></textarea></label></div>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="b hot" type="submit">Отправить отзыв</button>
+  <p class="ok" id="rvok" hidden>Спасибо! Отзыв отправлен Дмитрию.</p>
+  <p class="bad" id="rvbad" hidden>Отзыв не отправился. Оставьте его <a href="https://vk.ru/reviews-231123810" target="_blank" rel="noopener">в группе ВКонтакте</a>.</p>
+  <small>Нажимая кнопку, вы соглашаетесь на <a href="privacy.html">обработку имени и телефона</a>, чтобы мы могли ответить.</small>
+</form></dialog>
+<script src="app.js?v=reviews-1"></script>
 <script>window.MASTER_URL = "https://script.google.com/macros/s/AKfycbzOpwpyijWhnSeL6P-fxFla7dnghg2a3qbPDijN6FdEZuDLmi7ibI37fhc-kaBL2IEa2Q/exec";</script>
 <script src="master.js?v=3"></script>
 </body>

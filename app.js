@@ -130,6 +130,34 @@ form.addEventListener("submit", async e => {
 });
 
 
+/* ---------- отзыв с сайта: приходит Дмитрию как заявка, на сайте не публикуется ---------- */
+{
+  const rvd = $("#rvd"), rvf = $("#rvf"), ok = $("#rvok"), bad = $("#rvbad"), btn = rvf.querySelector('[type="submit"]');
+  $("#rvopen").onclick = () => { ok.hidden = bad.hidden = true; rvd.showModal(); };
+  $(".x", rvd).onclick = () => rvd.close(); rvd.onclick = e => { if (e.target === rvd) rvd.close(); };
+  rvf.addEventListener("input", e => { if (e.target.setCustomValidity) e.target.setCustomValidity(""); ok.hidden = bad.hidden = true; });
+  rvf.addEventListener("submit", async e => {
+    e.preventDefault(); if (btn.disabled) return;
+    const f = rvf.elements, digits = f.phone.value.replace(/\D/g, "");
+    if (f.name.value.trim().length < 2) f.name.setCustomValidity("Укажите имя.");
+    if (!/^(?:[78]\d{10}|\d{10})$/.test(digits)) f.phone.setCustomValidity("Проверьте номер телефона.");
+    if (f.text.value.trim().length < 10) f.text.setCustomValidity("Напишите отзыв хотя бы в пару слов.");
+    if (!rvf.reportValidity()) return;
+    const text = f.text.value.trim().replace(/\s*\n\s*/g, " / ");
+    // скрипт заявок режет каждое поле до 500 знаков, поэтому длинный отзыв делим на два поля
+    const head = ["ОТЗЫВ с сайта Балкон мечты, оценка " + f.rate.value + " из 5", f.what.value.trim() && "что делали: " + f.what.value.trim(), f.addr.value.trim() && "адрес: " + f.addr.value.trim()].filter(Boolean).join(", ");
+    const cut = Math.max(0, 480 - head.length), first = text.slice(0, cut), rest = text.slice(cut);
+    const payload = {site: location.hostname, name: f.name.value.trim(), phone: digits.length === 10 ? "+7 " + f.phone.value.trim() : f.phone.value.trim(), details: head + ". Текст: " + first + (rest ? "…" : ""), comment: rest ? "…" + rest : "", website: f.website.value};
+    btn.disabled = true; btn.textContent = "Отправляем…"; ok.hidden = bad.hidden = true;
+    try {
+      const r = await fetch(LEAD_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)});
+      if (!r.ok || (await r.json()).ok !== true) throw new Error("review");
+      rvf.reset(); ok.hidden = false; if (window.goal) goal("review");
+    } catch { bad.hidden = false; }
+    finally { btn.textContent = "Отправить отзыв"; btn.disabled = false; }
+  });
+}
+
 /* ---------- калькулятор остекления ---------- */
 {
   const rate = +String(D.calc?.[0]?.rate || "20000").replace(/\D/g, "") || 20000, cf = $("#cfm"), cres = $("#cres");

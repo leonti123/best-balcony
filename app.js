@@ -130,8 +130,9 @@ form.addEventListener("submit", async e => {
 });
 
 
-/* ---------- отзыв с сайта: приходит Дмитрию как заявка, на сайте не публикуется ---------- */
+/* ---------- отзыв с сайта: свой скрипт review-form-best-balcony и группа «Отзывы с сайта», на сайте не публикуется ---------- */
 {
+  const REVIEW_URL = "https://script.google.com/macros/s/AKfycbzu3Y0s0RxRpvTsKETr4DgEHoT78yGD6ieqJCYPUBr76NFY-VTMLyKZu7N7l33JTcgtAA/exec";
   const rvd = $("#rvd"), rvf = $("#rvf"), ok = $("#rvok"), bad = $("#rvbad"), btn = rvf.querySelector('[type="submit"]');
   $("#rvopen").onclick = () => { ok.hidden = bad.hidden = true; rvd.showModal(); };
   $(".x", rvd).onclick = () => rvd.close(); rvd.onclick = e => { if (e.target === rvd) rvd.close(); };
@@ -143,14 +144,10 @@ form.addEventListener("submit", async e => {
     if (!/^(?:[78]\d{10}|\d{10})$/.test(digits)) f.phone.setCustomValidity("Проверьте номер телефона.");
     if (f.text.value.trim().length < 10) f.text.setCustomValidity("Напишите отзыв хотя бы в пару слов.");
     if (!rvf.reportValidity()) return;
-    const text = f.text.value.trim().replace(/\s*\n\s*/g, " / ");
-    // скрипт заявок режет каждое поле до 500 знаков, поэтому длинный отзыв делим на два поля
-    const head = ["ОТЗЫВ с сайта Балкон мечты, оценка " + f.rate.value + " из 5", f.what.value.trim() && "что делали: " + f.what.value.trim(), f.addr.value.trim() && "адрес: " + f.addr.value.trim()].filter(Boolean).join(", ");
-    const cut = Math.max(0, 480 - head.length), first = text.slice(0, cut), rest = text.slice(cut);
-    const payload = {site: location.hostname, name: f.name.value.trim(), phone: digits.length === 10 ? "+7 " + f.phone.value.trim() : f.phone.value.trim(), details: head + ". Текст: " + first + (rest ? "…" : ""), comment: rest ? "…" + rest : "", website: f.website.value};
+    const payload = {site: location.hostname, name: f.name.value.trim(), phone: digits.length === 10 ? "+7 " + f.phone.value.trim() : f.phone.value.trim(), rate: f.rate.value, what: f.what.value.trim(), addr: f.addr.value.trim(), text: f.text.value.trim(), website: f.website.value};
     btn.disabled = true; btn.textContent = "Отправляем…"; ok.hidden = bad.hidden = true;
     try {
-      const r = await fetch(LEAD_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)});
+      const r = await fetch(REVIEW_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)});
       if (!r.ok || (await r.json()).ok !== true) throw new Error("review");
       rvf.reset(); ok.hidden = false; if (window.goal) goal("review");
     } catch { bad.hidden = false; }

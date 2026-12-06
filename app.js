@@ -177,7 +177,7 @@ $(".x", dlg).onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === 
 $("#dask").onclick = () => { dlg.close(); ask(cur); };
 
 /* ---------- заявка ---------- */
-const LEAD_URL = "https://script.google.com/macros/s/AKfycby3_mdaCfx-Kv0MWD1RiwXnmTO47GtAS9zrH0WZsPcyeEGYHIRrXQjAU_EtMCfIypOW/exec";
+const LEAD_URL = "https://script.google.com/macros/s/AKfycbxlpxvVp136AxQzu0PWzqBoAJn08wlnVcMmzV68NcSEks66-9xJRxKxSIAfJzwZNMfjjg/exec";
 const form = $("#form"), sent = $("#sent"), failed = $("#failed"), sendBtn = form.querySelector('[type="submit"]');
 function ask(t) { form.elements.kind.value = t; sent.hidden = failed.hidden = true; $("#lead").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); form.elements.kind.classList.add("hit"); setTimeout(() => form.elements.kind.classList.remove("hit"), 1600); }
 document.addEventListener("click", e => { const a = e.target.closest("[data-ask]"); if (a) { e.preventDefault(); ask(a.dataset.ask); } });
@@ -189,8 +189,8 @@ form.addEventListener("submit", async e => {
   if (!/^(?:[78]\d{10}|\d{10})$/.test(f.phone.value.replace(/\D/g, ""))) f.phone.setCustomValidity("Проверьте номер телефона.");
   if (!form.reportValidity()) return;
   const comment = f.comment.value.trim().replace(/\s*\n\s*/g, "; ");
-  const details = ["Макет best-balcony", f.kind.value.trim(), f.addr.value.trim() && "адрес: " + f.addr.value.trim(), f.how.value, comment].filter(Boolean).join(", ");
-  const payload = {site: location.hostname, name: f.name.value.trim(), phone: f.phone.value.trim(), details, comment, website: f.website.value};
+  const details = ["Сайт Балкон мечты", f.kind.value.trim(), f.addr.value.trim() && "адрес: " + f.addr.value.trim(), f.how.value, comment].filter(Boolean).join(", ");
+  const payload = {site: location.hostname, name: f.name.value.trim(), phone: f.phone.value.replace(/\D/g, "").length === 10 ? "+7 " + f.phone.value.trim() : f.phone.value.trim(), details, comment, website: f.website.value};
   sendBtn.disabled = true; sendBtn.textContent = "Отправляем…"; sent.hidden = failed.hidden = true;
   try {
     const r = await fetch(LEAD_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)});

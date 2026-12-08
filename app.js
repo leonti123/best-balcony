@@ -158,7 +158,7 @@ form.addEventListener("submit", async e => {
 /* ---------- калькулятор остекления ---------- */
 {
   const rate = +String(D.calc?.[0]?.rate || "20000").replace(/\D/g, "") || 20000, cf = $("#cfm"), cres = $("#cres");
-  $$(".rate").forEach(x => x.textContent = rub(rate));
+  $$(".cprice").forEach(x => x.textContent = rub(rate));
   const num = v => parseFloat(String(v).replace(",", ".").replace(/[^\d.]/g, "")) || 0;
   const m2 = n => n.toLocaleString("ru-RU", {maximumFractionDigits: 2});
   const calc = () => {
